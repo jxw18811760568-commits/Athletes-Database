@@ -1,0 +1,3 @@
+([('InnerMongoliaSportsNews',
+   '/Users/jinxiaowei/Documents/trae_projects/new01/dist/InnerMongoliaSportsNews',
+   'EXECUTABLE')],)
