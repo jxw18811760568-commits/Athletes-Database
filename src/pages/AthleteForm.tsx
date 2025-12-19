@@ -117,7 +117,8 @@ export default function AthleteForm() {
               required
               value={formData.name}
               onChange={handleChange}
-              className="mt-1 focus:ring-indigo-500 focus:border-indigo-500 block w-full shadow-sm sm:text-sm border-gray-300 rounded-md"
+              className="mt-1 block w-full rounded-lg border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-base py-3 px-4"
+              placeholder="请输入姓名"
             />
           </div>
 
@@ -130,7 +131,7 @@ export default function AthleteForm() {
               name="gender"
               value={formData.gender}
               onChange={handleChange}
-              className="mt-1 block w-full py-2 px-3 border border-gray-300 bg-white rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
+              className="mt-1 block w-full rounded-lg border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-base py-3 px-4 bg-white"
             >
               <option value="male">男</option>
               <option value="female">女</option>
@@ -150,7 +151,8 @@ export default function AthleteForm() {
               max="99"
               value={formData.age}
               onChange={handleChange}
-              className="mt-1 focus:ring-indigo-500 focus:border-indigo-500 block w-full shadow-sm sm:text-sm border-gray-300 rounded-md"
+              className="mt-1 block w-full rounded-lg border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-base py-3 px-4"
+              placeholder="0"
             />
           </div>
 
@@ -165,7 +167,8 @@ export default function AthleteForm() {
               required
               value={formData.sport}
               onChange={handleChange}
-              className="mt-1 focus:ring-indigo-500 focus:border-indigo-500 block w-full shadow-sm sm:text-sm border-gray-300 rounded-md"
+              className="mt-1 block w-full rounded-lg border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-base py-3 px-4"
+              placeholder="例如：篮球"
             />
           </div>
 
@@ -181,7 +184,8 @@ export default function AthleteForm() {
               step="0.1"
               value={formData.height}
               onChange={handleChange}
-              className="mt-1 focus:ring-indigo-500 focus:border-indigo-500 block w-full shadow-sm sm:text-sm border-gray-300 rounded-md"
+              className="mt-1 block w-full rounded-lg border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-base py-3 px-4"
+              placeholder="0.0"
             />
           </div>
 
@@ -197,7 +201,8 @@ export default function AthleteForm() {
               step="0.1"
               value={formData.weight}
               onChange={handleChange}
-              className="mt-1 focus:ring-indigo-500 focus:border-indigo-500 block w-full shadow-sm sm:text-sm border-gray-300 rounded-md"
+              className="mt-1 block w-full rounded-lg border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-base py-3 px-4"
+              placeholder="0.0"
             />
           </div>
         </div>

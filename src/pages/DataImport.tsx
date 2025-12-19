@@ -20,7 +20,10 @@ export default function DataImport() {
   
   // Mapping state: key is header name, value is metric ID or special field
   const [columnMapping, setColumnMapping] = useState<Record<string, string>>({})
-
+  
+  // Template generation state
+  const [selectedMetricsForTemplate, setSelectedMetricsForTemplate] = useState<string[]>([])
+  
   useEffect(() => {
     async function fetchMetrics() {
       const { data } = await supabase.from('metrics').select('id, name').eq('is_active', true)
@@ -29,6 +32,35 @@ export default function DataImport() {
     }
     fetchMetrics()
   }, [])
+
+  const handleDownloadTemplate = () => {
+    // Basic columns
+    const headers = ['运动员姓名', '测试日期']
+    
+    // Add selected metrics
+    selectedMetricsForTemplate.forEach(metricId => {
+      const metric = metrics.find(m => m.id === metricId)
+      if (metric) {
+        headers.push(metric.name)
+      }
+    })
+    
+    // Create workbook
+    const ws = XLSX.utils.aoa_to_sheet([headers])
+    const wb = XLSX.utils.book_new()
+    XLSX.utils.book_append_sheet(wb, ws, 'Data Import Template')
+    
+    // Download
+    XLSX.writeFile(wb, '测试数据导入模版.xlsx')
+  }
+
+  const toggleMetricForTemplate = (metricId: string) => {
+    setSelectedMetricsForTemplate(prev => 
+      prev.includes(metricId) 
+        ? prev.filter(id => id !== metricId)
+        : [...prev, metricId]
+    )
+  }
 
   const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0]
@@ -200,6 +232,42 @@ export default function DataImport() {
       <h1 className="text-2xl font-bold leading-7 text-gray-900 sm:text-3xl sm:truncate mb-8">
         数据导入
       </h1>
+
+      <div className="bg-white shadow sm:rounded-lg mb-8">
+        <div className="px-4 py-5 sm:p-6">
+          <h3 className="text-lg leading-6 font-medium text-gray-900">下载导入模版</h3>
+          <div className="mt-2 max-w-xl text-sm text-gray-500">
+            <p>选择包含在模版中的测试指标，生成 Excel 文件。</p>
+          </div>
+          
+          <div className="mt-4">
+            <div className="flex flex-wrap gap-2 mb-4">
+               {metrics.map(metric => (
+                 <button
+                   key={metric.id}
+                   type="button"
+                   onClick={() => toggleMetricForTemplate(metric.id)}
+                   className={`inline-flex items-center px-3 py-1.5 rounded-full text-xs font-medium border ${
+                     selectedMetricsForTemplate.includes(metric.id)
+                       ? 'bg-indigo-100 text-indigo-800 border-indigo-200'
+                       : 'bg-white text-gray-700 border-gray-300 hover:bg-gray-50'
+                   }`}
+                 >
+                   {metric.name}
+                 </button>
+               ))}
+            </div>
+            
+            <button
+              type="button"
+              onClick={handleDownloadTemplate}
+              className="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-indigo-700 bg-indigo-100 hover:bg-indigo-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500"
+            >
+              下载模版
+            </button>
+          </div>
+        </div>
+      </div>
 
       <div className="bg-white shadow sm:rounded-lg">
         <div className="px-4 py-5 sm:p-6">
